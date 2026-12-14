@@ -2416,8 +2416,8 @@ loadSection(
     "loi.html"
 
 );
-</script>
-
+    
+<script>
 const QUOTE_CSV_URL =
 "https://docs.google.com/spreadsheets/d/e/2PACX-1vSy3LDlBN3fBzF55BXy8VzGwHiyaU9ZNA3eJtlgTjM1Ta1aL1gdC0FGeBOae1jsOsrhPrnJMF1GguZY/pub?gid=1735668202&single=true&output=csv";
 
@@ -2465,21 +2465,18 @@ async function loadDailyQuote() {
         });
 
         if (!response.ok) {
-            throw new Error("Unable to load quotes.");
+            throw new Error("HTTP error: " + response.status);
         }
 
         const csvText = await response.text();
         const rows = parseQuoteCSV(csvText);
-
-        // A = Quote, B = Author, C = Reference
-        // Row 1 contains column headings.
 
         const quotes = rows.slice(1).filter(row =>
             row[0] && row[0].trim()
         );
 
         if (!quotes.length) {
-            throw new Error("No quotes available.");
+            throw new Error("No quotes found.");
         }
 
         const selected =
@@ -2494,12 +2491,12 @@ async function loadDailyQuote() {
         document.getElementById("quoteReference").textContent =
             selected[2] ? "Reference: " + selected[2].trim() : "";
 
-        // Automatically adjust font for long quotations
-        const quoteElement = document.getElementById("dailyQuote");
+        const quoteElement =
+            document.getElementById("dailyQuote");
+
         const length = selected[0].length;
 
         let size = 21;
-
         if (length > 100) size = 18;
         if (length > 180) size = 16;
         if (length > 260) size = 14;
@@ -2519,5 +2516,6 @@ async function loadDailyQuote() {
 
 loadDailyQuote();
 
+</script>
 </body>
 </html>
