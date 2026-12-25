@@ -791,6 +791,126 @@ body {
     }
 }
 
+/* HOLIDAY CALENDAR */
+
+.rew-cal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--blue);
+    font-weight: bold;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.rew-cal-header button {
+    background: var(--light-blue);
+    border: 1px solid #c9d8e8;
+    color: var(--blue);
+    border-radius: 4px;
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+    font-size: 13px;
+    line-height: 1;
+}
+
+.rew-cal-header button:hover {
+    background: var(--blue);
+    color: #fff;
+}
+
+.rew-cal-weekdays,
+.rew-cal-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 3px;
+    text-align: center;
+}
+
+.rew-cal-weekdays span {
+    font-size: 11px;
+    font-weight: bold;
+    color: #555;
+    padding-bottom: 5px;
+}
+
+.rew-cal-days div {
+    font-size: 13px;
+    padding: 6px 0;
+    border-radius: 4px;
+    color: var(--text);
+    background: #fff;
+    border: 1px solid #edf1f5;
+}
+
+.rew-cal-days div.empty {
+    background: transparent;
+    border-color: transparent;
+}
+
+.rew-cal-days div.sunday {
+    color: var(--red);
+    font-weight: bold;
+}
+
+.rew-cal-days div.holiday {
+    background: #fdecec;
+    border-color: #f5c2c2;
+    color: var(--red);
+    font-weight: bold;
+    cursor: help;
+}
+
+.rew-cal-days div.today {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+    font-weight: bold;
+}
+
+.rew-cal-legend {
+    display: flex;
+    gap: 14px;
+    font-size: 11px;
+    color: #555;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid #ddd;
+}
+
+.rew-cal-legend .dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 4px;
+}
+
+.rew-cal-legend .dot.today { background: var(--blue); }
+.rew-cal-legend .dot.holiday { background: var(--red); }
+
+.rew-cal-holidays {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+    font-size: 12px;
+    color: var(--text);
+}
+
+.rew-cal-holidays li {
+    padding: 3px 0;
+    border-bottom: 1px dashed #ddd;
+}
+
+.rew-cal-holidays li:last-child {
+    border-bottom: none;
+}
+
+.rew-cal-holidays strong {
+    color: var(--red);
+}
+
 </style>
 </head>
 
@@ -919,8 +1039,6 @@ body {
 
     <div class="hero-content">
 
-  
-
         <p>
             Official Website of the Office of the Executive Engineer,
             Rural Engineering Wing (REW), Pulwama
@@ -929,10 +1047,10 @@ body {
         <a href="exp.html" class="hero-button">
             Check Status of Work
         </a>
-<a href="allotment.html" class="hero-button">
+        <a href="allotment.html" class="hero-button">
             Check Status of Allotment
-     </a>
-    <a href="nrega.html" class="hero-button">
+        </a>
+        <a href="nrega.html" class="hero-button">
             Check Status MGNREGA
         </a>
 
@@ -1444,7 +1562,7 @@ body {
 
             <p>
                 <strong>Address:</strong>
-                Ground Gloor RDD Complex Dangerpora Pulwama, Jammu & Kashmir
+                Ground Floor RDD Complex Dangerpora Pulwama, Jammu & Kashmir
             </p>
 
             <p>
@@ -1463,28 +1581,28 @@ body {
         <div class="contact-box">
 
             <h3>
-                Office Information
+                Holiday Calendar
             </h3>
 
-            <p>
-                <strong>Office:</strong>
-                Executive Engineer, REW Pulwama
-            </p>
+            <div class="rew-cal-header">
+                <button type="button" id="calPrev" aria-label="Previous Month">&#10094;</button>
+                <span id="calMonthYear"></span>
+                <button type="button" id="calNext" aria-label="Next Month">&#10095;</button>
+            </div>
 
-            <p>
-                <strong>District:</strong>
-                Pulwama
-            </p>
+            <div class="rew-cal-weekdays">
+                <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span>
+                <span>Thu</span><span>Fri</span><span>Sat</span>
+            </div>
 
-            <p>
-                <strong>Union Territory:</strong>
-                Jammu & Kashmir
-            </p>
+            <div class="rew-cal-days" id="calDays"></div>
 
-            <p>
-                <strong>Working Hours:</strong>
-                10:00 Hrs to 16:30 Hrs
-            </p>
+            <div class="rew-cal-legend">
+                <span><i class="dot today"></i> Today</span>
+                <span><i class="dot holiday"></i> Holiday / Sun</span>
+            </div>
+
+            <ul class="rew-cal-holidays" id="calHolidayList"></ul>
 
         </div>
 
@@ -2515,6 +2633,183 @@ async function loadDailyQuote() {
 }
 
 loadDailyQuote();
+
+/* =========================================================
+   HOLIDAY CALENDAR (GOOGLE SHEET CSV)
+========================================================= */
+
+const HOLIDAYS_CSV_URL =
+    "https://docs.google.com/spreadsheets/d/e/2PACX-1vSy3LDlBN3fBzF55BXy8VzGwHiyaU9ZNA3eJtlgTjM1Ta1aL1gdC0FGeBOae1jsOsrhPrnJMF1GguZY/pub?gid=994597496&single=true&output=csv";
+
+// Fallback used only if the sheet fetch fails or URL is not set yet
+const FALLBACK_HOLIDAYS = {
+    "2026-12-25": [{ name: "Christmas Day", type: "Gazetted" }],
+    "2027-01-26": [{ name: "Republic Day", type: "Gazetted" }]
+};
+
+let holidaysByDate = {};
+let calCurrent = new Date();
+const calMonthNames = [
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December"
+];
+
+function toDateKey(rawDate) {
+    if (!rawDate) return "";
+    const str = String(rawDate).trim();
+
+    // YYYY-MM-DD or YYYY/MM/DD
+    let m = str.match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})$/);
+    if (m) {
+        return `${m[1]}-${String(m[2]).padStart(2, "0")}-${String(m[3]).padStart(2, "0")}`;
+    }
+
+    // DD-MM-YYYY or DD/MM/YYYY
+    m = str.match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})$/);
+    if (m) {
+        return `${m[3]}-${String(m[2]).padStart(2, "0")}-${String(m[1]).padStart(2, "0")}`;
+    }
+
+    const parsed = new Date(str);
+    if (isNaN(parsed.getTime())) return "";
+    return `${parsed.getFullYear()}-${String(parsed.getMonth() + 1).padStart(2, "0")}-${String(parsed.getDate()).padStart(2, "0")}`;
+}
+
+function escapeHTML(str) {
+    return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+}
+
+async function loadHolidaysFromSheet() {
+    if (!HOLIDAYS_CSV_URL || HOLIDAYS_CSV_URL.startsWith("PASTE_")) {
+        holidaysByDate = FALLBACK_HOLIDAYS;
+        renderCalendar();
+        return;
+    }
+
+    try {
+        const rows = await loadCSV(HOLIDAYS_CSV_URL);
+        if (!rows || rows.length <= 1) {
+            holidaysByDate = FALLBACK_HOLIDAYS;
+            renderCalendar();
+            return;
+        }
+
+        const headers = rows[0];
+        const nameCol = findColumn(headers, ["holiday name", "holiday", "name", "title"]);
+        const dateCol = findColumn(headers, ["date", "holiday date"]);
+        const typeCol = findColumn(headers, ["type", "category", "holiday type"]);
+
+        const map = {};
+
+        for (let i = 1; i < rows.length; i++) {
+            const row = rows[i] || [];
+            const name = nameCol >= 0 ? (row[nameCol] || "").trim() : "";
+            const rawDate = dateCol >= 0 ? (row[dateCol] || "").trim() : "";
+            const type = typeCol >= 0 ? (row[typeCol] || "").trim() : "";
+
+            const key = toDateKey(rawDate);
+            if (!key || !name) continue;
+
+            if (!map[key]) map[key] = [];
+            map[key].push({ name, type });
+        }
+
+        holidaysByDate = map;
+    } catch (err) {
+        console.error("Holiday calendar CSV error:", err);
+        holidaysByDate = FALLBACK_HOLIDAYS;
+    }
+
+    renderCalendar();
+}
+
+function renderCalendar() {
+    const year = calCurrent.getFullYear();
+    const month = calCurrent.getMonth();
+    const today = new Date();
+
+    document.getElementById("calMonthYear").textContent =
+        calMonthNames[month] + " " + year;
+
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+    const daysEl = document.getElementById("calDays");
+    const listEl = document.getElementById("calHolidayList");
+    daysEl.innerHTML = "";
+    listEl.innerHTML = "";
+
+    for (let i = 0; i < firstDay; i++) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        daysEl.appendChild(empty);
+    }
+
+    let holidayCount = 0;
+
+    for (let d = 1; d <= daysInMonth; d++) {
+        const cell = document.createElement("div");
+        cell.textContent = d;
+
+        const mm = String(month + 1).padStart(2, "0");
+        const dd = String(d).padStart(2, "0");
+        const dateKey = `${year}-${mm}-${dd}`;
+        const dayOfWeek = new Date(year, month, d).getDay();
+
+        if (dayOfWeek === 0) cell.classList.add("sunday");
+
+        const entries = holidaysByDate[dateKey];
+        if (entries && entries.length) {
+            cell.classList.add("holiday");
+            cell.title = entries
+                .map(e => (e.type ? `${e.name} (${e.type})` : e.name))
+                .join(" | ");
+
+            entries.forEach(entry => {
+                const li = document.createElement("li");
+                const typeBadge = entry.type
+                    ? ` <span style="color:#555;font-size:11px;">[${escapeHTML(entry.type)}]</span>`
+                    : "";
+                li.innerHTML =
+                    `<strong>${dd} ${calMonthNames[month].slice(0, 3)}:</strong> ` +
+                    `${escapeHTML(entry.name)}${typeBadge}`;
+                listEl.appendChild(li);
+                holidayCount++;
+            });
+        }
+
+        if (
+            d === today.getDate() &&
+            month === today.getMonth() &&
+            year === today.getFullYear()
+        ) {
+            cell.classList.add("today");
+        }
+
+        daysEl.appendChild(cell);
+    }
+
+    if (holidayCount === 0) {
+        listEl.innerHTML =
+            '<li style="color:#777;">No holidays listed for this month.</li>';
+    }
+}
+
+document.getElementById("calPrev").onclick = function () {
+    calCurrent.setMonth(calCurrent.getMonth() - 1);
+    renderCalendar();
+};
+
+document.getElementById("calNext").onclick = function () {
+    calCurrent.setMonth(calCurrent.getMonth() + 1);
+    renderCalendar();
+};
+
+loadHolidaysFromSheet();
 
 </script>
 </body>
