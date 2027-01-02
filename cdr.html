@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Calculate CDR | Office of the Executive Engineer, REW Pulwama</title>
+<title>CDR Calculator | Office of the Executive Engineer, REW Pulwama</title>
 
 <meta name="description" content="CDR Calculator of the Office of the Executive Engineer, Rural Engineering Wing (REW), Pulwama.">
 
@@ -741,284 +741,45 @@ body {
         <div class="section-body">
 
 
-            <div class="input-grid">
-
-
-                <!-- ADVERTIZED COST -->
-
-                <div class="input-group">
-
-                    <label for="advertizedCost">
-                        Advertized Cost (in Lakhs)
-                    </label>
-
-                    <input
-                        type="number"
-                        id="advertizedCost"
-                        min="0"
-                        step="0.01"
-                        placeholder="Enter Advertized Cost"
-                        oninput="calculateCDR()"
-                    >
-
-                    <span class="input-help">
-                        Enter the tender advertized cost in lakhs.
-                    </span>
-
-                </div>
-
-
-                <!-- RATE QUOTED -->
-
-                <div class="input-group">
-
-                    <label for="rateQuoted">
-                        Rate Quoted (%)
-                    </label>
-
-                    <input
-                        type="number"
-                        id="rateQuoted"
-                        min="0"
-                        step="0.01"
-                        placeholder="Enter Rate Quoted"
-                        oninput="calculateCDR()"
-                    >
-
-                    <span class="input-help">
-                        Enter the rate quoted by the contractor.
-                    </span>
-
-                </div>
-
-
-            </div>
-
-
-            <button
-                type="button"
-                class="calculate-button"
-                onclick="calculateCDR()"
-            >
-                Calculate CDR
-            </button>
-
-
-
-            <!-- RESULTS -->
-
-            <div class="results-wrapper">
-
-                <div class="results-title">
-                    Calculation Details
-                </div>
-
-
+            <div class="results-wrapper" style="margin-top:0;">
+                <div class="results-title">Calculation Details (Columns A to K)</div>
                 <table class="cdr-table">
-
                     <thead>
-
-                        <tr>
-
-                            <th>
-                                Particular
-                            </th>
-
-                            <th>
-                                Amount
-                            </th>
-
-                        </tr>
-
+                        <tr><th style="width:90px;">Column</th><th>Particular</th><th style="width:42%;">Amount / Input</th></tr>
                     </thead>
-
-
                     <tbody>
-
-
-                        <tr>
-
-                            <td>
-                                Advertized Cost
-                            </td>
-
-                            <td
-                                class="amount"
-                                id="displayAdvertizedCost"
-                            >
-                                ₹0.00
-                            </td>
-
-                        </tr>
-
-
-                        <tr>
-
-                            <td>
-                                Rate Quoted
-                            </td>
-
-                            <td
-                                class="amount"
-                                id="displayRateQuoted"
-                            >
-                                0.00%
-                            </td>
-
-                        </tr>
-
-
-                        <tr>
-
-                            <td>
-                                Allotted Cost
-                            </td>
-
-                            <td
-                                class="amount"
-                                id="allottedCost"
-                            >
-                                ₹0.00
-                            </td>
-
-                        </tr>
-
-
-                        <tr>
-
-                            <td>
-                                Performance Security @ 5%
-                            </td>
-
-                            <td
-                                class="amount"
-                                id="performanceSecurity"
-                            >
-                                ₹0.00
-                            </td>
-
-                        </tr>
-
-
-                        <tr>
-
-                            <td>
-                                Additional Security in Lakhs
-                            </td>
-
-                            <td
-                                class="amount"
-                                id="additionalSecurityLakhs"
-                            >
-                                0.00
-                            </td>
-
-                        </tr>
-
-
-                        <tr>
-
-                            <td>
-                                Additional Security
-                            </td>
-
-                            <td
-                                class="amount"
-                                id="additionalSecurity"
-                            >
-                                ₹0.00
-                            </td>
-
-                        </tr>
-
-
-                        <tr class="total-row">
-
-                            <td>
-                                Total CDR (For Tender)
-                            </td>
-
-                            <td
-                                class="amount"
-                                id="totalTender"
-                            >
-                                ₹0.00
-                            </td>
-
-                        </tr>
-
-
-                        <tr class="total-row">
-
-                            <td>
-                                Total CDR (For Allotment)
-                            </td>
-
-                            <td
-                                class="amount"
-                                id="totalAllotment"
-                            >
-                                ₹0.00
-                            </td>
-
-                        </tr>
-
-
+                        <tr><td><strong>A</strong></td><td>Advertized Cost (in Lakhs)</td><td><input type="number" id="advertizedCost" min="0" step="0.01" placeholder="Enter Advertized Cost" oninput="calculateCDR()" style="width:100%;height:40px;padding:8px;border:1px solid #bbb;border-radius:3px;font-size:15px;"></td></tr>
+                        <tr><td><strong>B</strong></td><td>Quoted Rate (%) — below estimate</td><td><input type="number" id="rateQuoted" min="0" max="100" step="0.01" placeholder="e.g. 25 means 25% below" oninput="calculateCDR()" style="width:100%;height:40px;padding:8px;border:1px solid #bbb;border-radius:3px;font-size:15px;"></td></tr>
+                        <tr><td><strong>C</strong></td><td>Advertized Cost (₹)</td><td class="amount" id="displayAdvertizedCost">₹0.00</td></tr>
+                        <tr><td><strong>D</strong></td><td>Quoted Amount (₹)</td><td class="amount" id="quotedAmount">₹0.00</td></tr>
+                        <tr><td><strong>E</strong></td><td>Earnest Money Deposit (EMD)</td><td class="amount" id="emdRequired">₹0.00</td></tr>
+                        <tr><td><strong>F</strong></td><td>Performance Security (3%)</td><td class="amount" id="performanceSecurity">₹0.00</td></tr>
+                        <tr><td><strong>G</strong></td><td>Additional Performance Security (APS)</td><td class="amount" id="additionalSecurity">₹0.00</td></tr>
+                        <tr><td><strong>H</strong></td><td>EMD Deposited (₹)</td><td><input type="number" id="emdDeposited" min="0" step="0.01" placeholder="Enter EMD deposited" oninput="calculateCDR()" style="width:100%;height:40px;padding:8px;border:1px solid #bbb;border-radius:3px;font-size:15px;"></td></tr>
+                        <tr><td><strong>I</strong></td><td>Performance Security Deposited (₹)</td><td><input type="number" id="psDeposited" min="0" step="0.01" placeholder="Enter PS deposited" oninput="calculateCDR()" style="width:100%;height:40px;padding:8px;border:1px solid #bbb;border-radius:3px;font-size:15px;"></td></tr>
+                        <tr><td><strong>J</strong></td><td>Additional Performance Security Deposited (₹)</td><td><input type="number" id="apsDeposited" min="0" step="0.01" placeholder="Enter APS deposited" oninput="calculateCDR()" style="width:100%;height:40px;padding:8px;border:1px solid #bbb;border-radius:3px;font-size:15px;"></td></tr>
+                        <tr class="total-row"><td><strong>K</strong></td><td>Remaining Amount (₹)</td><td class="amount" id="remainingAmount">₹0.00</td></tr>
                     </tbody>
-
                 </table>
+                <button type="button" class="calculate-button" onclick="calculateCDR()" style="margin-top:18px;">Calculate CDR</button>
 
-
-
-                <!-- FINAL CDR CARDS -->
-
+                <!-- FINAL REMAINING AMOUNT -->
                 <div class="cdr-final">
-
-
                     <div class="cdr-card">
-
-                        <div class="cdr-card-title">
-                            CDR TO BE DEPOSITED FOR TENDER
-                        </div>
-
-                        <div
-                            class="cdr-card-value"
-                            id="finalTender"
-                        >
-                            ₹0.00
-                        </div>
-
+                        <div class="cdr-card-title">REMAINING AMOUNT TO BE DEPOSITED</div>
+                        <div class="cdr-card-value" id="finalRemaining">₹0.00</div>
                     </div>
-
-
-
                     <div class="cdr-card">
-
-                        <div class="cdr-card-title">
-                            CDR TO BE DEPOSITED FOR ALLOTMENT
-                        </div>
-
-                        <div
-                            class="cdr-card-value"
-                            id="finalAllotment"
-                        >
-                            ₹0.00
-                        </div>
-
+                        <div class="cdr-card-title">TOTAL SECURITY REQUIRED (EMD + PS + APS)</div>
+                        <div class="cdr-card-value" id="totalRequired">₹0.00</div>
                     </div>
-
-
                 </div>
-
-
 
                 <div class="note">
 
                     <strong>Note:</strong>
 
-                    The calculation is based on the CDR Calculator
-                    formulas, including the applicable additional-security
-                    slab based on the rate quoted.
+                    EMD is calculated at 2% of the advertised cost. Performance Security is calculated at 3% of the quoted amount. Additional Performance Security follows Finance Department (Codes Division) Circular No. <a href="http://rewpul.in/images/fdcir.pdf">FD-Code/441/2021-02-158 </a> dated 08-08-2025. Deposited amounts are deducted to calculate the remaining amount.
 
                 </div>
 
@@ -1162,255 +923,63 @@ body {
 
 <script>
 
-/* =========================================================
-   FORMAT RUPEES
-========================================================= */
-
+/* FORMAT RUPEES */
 function formatRupees(value) {
-
-    if (!Number.isFinite(value)) {
-        return "₹0.00";
-    }
-
+    if (!Number.isFinite(value)) return "₹0.00";
     return "₹" + value.toLocaleString("en-IN", {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2
     });
-
 }
 
-
-/* =========================================================
-   ADDITIONAL SECURITY RATE
-========================================================= */
-
+/* APS RATE: follows the supplied Excel formula in Column G. */
 function getAdditionalSecurityRate(rate) {
-
-    if (rate <= 10) {
-        return 0;
-    }
-
-    if (rate <= 20) {
-        return 0.01;
-    }
-
-    if (rate <= 30) {
-        return 0.03;
-    }
-
-    if (rate <= 40) {
-        return 0.05;
-    }
-
-    if (rate <= 50) {
-        return 0.07;
-    }
-
-    if (rate <= 60) {
-        return 0.09;
-    }
-
-    if (rate <= 70) {
-        return 0.11;
-    }
-
-    if (rate <= 80) {
-        return 0.13;
-    }
-
-    if (rate <= 90) {
-        return 0.15;
-    }
-
-    return 0.17;
-
+    if (rate <= 10) return 0;
+    if (rate <= 20) return (rate - 10) * 0.001;
+    return 0.01 + (rate - 20) * 0.002;
 }
-
-
-/* =========================================================
-   CALCULATE CDR
-========================================================= */
 
 function calculateCDR() {
+    const A = parseFloat(document.getElementById("advertizedCost").value);
+    const B = parseFloat(document.getElementById("rateQuoted").value);
+    // Blank deposited-amount cells (H, I and J) are treated as zero.
+    const H = Number(document.getElementById("emdDeposited").value || 0);
+    const I = Number(document.getElementById("psDeposited").value || 0);
+    const J = Number(document.getElementById("apsDeposited").value || 0);
 
-    const A = parseFloat(
-        document.getElementById("advertizedCost").value
-    );
+    const ids = ["displayAdvertizedCost", "quotedAmount", "emdRequired",
+        "performanceSecurity", "additionalSecurity", "remainingAmount",
+        "finalRemaining", "totalRequired"];
 
-    const B = parseFloat(
-        document.getElementById("rateQuoted").value
-    );
-
-
-    /* EMPTY / INVALID INPUT */
-
-    if (
-        !Number.isFinite(A) ||
-        !Number.isFinite(B) ||
-        A < 0 ||
-        B < 0
-    ) {
-
-        document.getElementById("displayAdvertizedCost").textContent =
-            "₹0.00";
-
-        document.getElementById("displayRateQuoted").textContent =
-            "0.00%";
-
-        document.getElementById("allottedCost").textContent =
-            "₹0.00";
-
-        document.getElementById("performanceSecurity").textContent =
-            "₹0.00";
-
-        document.getElementById("additionalSecurityLakhs").textContent =
-            "0.00";
-
-        document.getElementById("additionalSecurity").textContent =
-            "₹0.00";
-
-        document.getElementById("totalTender").textContent =
-            "₹0.00";
-
-        document.getElementById("totalAllotment").textContent =
-            "₹0.00";
-
-        document.getElementById("finalTender").textContent =
-            "₹0.00";
-
-        document.getElementById("finalAllotment").textContent =
-            "₹0.00";
-
+    if (!Number.isFinite(A) || !Number.isFinite(B) || A < 0 || B < 0 || B > 100 ||
+        H < 0 || I < 0 || J < 0) {
+        ids.forEach(id => document.getElementById(id).textContent = "₹0.00");
         return;
     }
 
+    const advertised = A * 100000;                 // Column C
+    const quoted = advertised * (1 - B / 100);    // Column D
+    const emd = advertised * 0.02;                // Column E
+    const ps = quoted * 0.03;                     // Column F
+    const aps = quoted * getAdditionalSecurityRate(B); // Column G
+    const totalRequired = emd + ps + aps;
+    const remaining = totalRequired - H - I - J;  // Column K
 
-    /* =====================================================
-       ALLOTTED COST
-
-       C4 = A4-(A4*B4/100)
-    ===================================================== */
-
-    const C =
-        A - (A * B / 100);
-
-
-    /* =====================================================
-       PERFORMANCE SECURITY
-
-       D4 = C4*0.05*100000
-    ===================================================== */
-
-    const D =
-        C * 0.05 * 100000;
-
-
-    /* =====================================================
-       ADDITIONAL SECURITY
-
-       E4 = A4 × applicable rate
-    ===================================================== */
-
-    const additionalRate =
-        getAdditionalSecurityRate(B);
-
-    const E =
-        A * additionalRate;
-
-
-    /* =====================================================
-       ADDITIONAL SECURITY IN RUPEES
-
-       F4 = E4*100000
-    ===================================================== */
-
-    const F =
-        E * 100000;
-
-
-    /* =====================================================
-       TOTAL CDR FOR TENDER
-
-       G4 = (A4*0.02*100000)+F4
-    ===================================================== */
-
-    const G =
-        (A * 0.02 * 100000) + F;
-
-
-    /* =====================================================
-       TOTAL CDR FOR ALLOTMENT
-
-       H4 = D4+F4
-    ===================================================== */
-
-    const H =
-        D + F;
-
-
-    /* =====================================================
-       DISPLAY RESULTS
-    ===================================================== */
-
-    document.getElementById("displayAdvertizedCost").textContent =
-        formatRupees(A * 100000);
-
-    document.getElementById("displayRateQuoted").textContent =
-        B.toFixed(2) + "%";
-
-    document.getElementById("allottedCost").textContent =
-        formatRupees(C * 100000);
-
-    document.getElementById("performanceSecurity").textContent =
-        formatRupees(D);
-
-    document.getElementById("additionalSecurityLakhs").textContent =
-        E.toFixed(2);
-
-    document.getElementById("additionalSecurity").textContent =
-        formatRupees(F);
-
-    document.getElementById("totalTender").textContent =
-        formatRupees(G);
-
-    document.getElementById("totalAllotment").textContent =
-        formatRupees(H);
-
-    document.getElementById("finalTender").textContent =
-        formatRupees(G);
-
-    document.getElementById("finalAllotment").textContent =
-        formatRupees(H);
-
+    document.getElementById("displayAdvertizedCost").textContent = formatRupees(advertised);
+    document.getElementById("quotedAmount").textContent = formatRupees(quoted);
+    document.getElementById("emdRequired").textContent = formatRupees(emd);
+    document.getElementById("performanceSecurity").textContent = formatRupees(ps);
+    document.getElementById("additionalSecurity").textContent = formatRupees(aps);
+    document.getElementById("remainingAmount").textContent = formatRupees(remaining);
+    document.getElementById("finalRemaining").textContent = formatRupees(remaining);
+    document.getElementById("totalRequired").textContent = formatRupees(totalRequired);
 }
 
-
-/* =========================================================
-   ENTER KEY
-========================================================= */
-
-document.getElementById("advertizedCost").addEventListener(
-    "keydown",
-    function(event) {
-
-        if (event.key === "Enter") {
-            calculateCDR();
-        }
-
-    }
-);
-
-
-document.getElementById("rateQuoted").addEventListener(
-    "keydown",
-    function(event) {
-
-        if (event.key === "Enter") {
-            calculateCDR();
-        }
-
-    }
-);
+["advertizedCost", "rateQuoted", "emdDeposited", "psDeposited", "apsDeposited"].forEach(id => {
+    document.getElementById(id).addEventListener("keydown", function(event) {
+        if (event.key === "Enter") calculateCDR();
+    });
+});
 
 </script>
 
